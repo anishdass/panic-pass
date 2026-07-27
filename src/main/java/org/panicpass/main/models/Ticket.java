@@ -52,8 +52,8 @@ public class Ticket {
         this.originalPrice = originalPrice;
     }
 
-    public void setCurrentPrice(BigDecimal currentPrice, LocalDateTime updatedAt) {
+    public void setCurrentPrice(BigDecimal currentPrice) {
         this.currentPrice = currentPrice;
-        this.updatedAt = updatedAt;
+        this.updatedAt = LocalDateTime.now();
     }
 }

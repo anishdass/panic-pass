@@ -2,7 +2,7 @@ package org.panicpass.main.services;
 
 import lombok.RequiredArgsConstructor;
 import org.panicpass.main.models.PanicEvent;
-import org.panicpass.main.models.Ticket;
+import org.panicpass.main.models.TicketListing;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;
 
@@ -18,7 +18,7 @@ public class PriceVelocityEvaluator {
 
     private final StringRedisTemplate stringRedisTemplate;
 
-    public PanicEvent evaluatePriceChange(Ticket listing, BigDecimal newPrice) {
+    public PanicEvent evaluatePriceChange(TicketListing listing, BigDecimal newPrice) {
         String cacheKey = REDIS_PRICE_PREFIX + listing.getExternalListingId();
 
         String cachedPriceStr = stringRedisTemplate.opsForValue().get(cacheKey);

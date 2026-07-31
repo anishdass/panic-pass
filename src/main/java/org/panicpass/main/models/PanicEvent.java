@@ -1,6 +1,6 @@
 package org.panicpass.main.models;
 
-import jakarta.persistence.Entity;
+import jakarta.persistence.*;
 import lombok.*;
 
 import java.math.BigDecimal;
@@ -10,13 +10,31 @@ import java.time.LocalDateTime;
 @Getter
 @NoArgsConstructor
 public class PanicEvent {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+
+    @Column(nullable = false)
     private String listingId;
+
+    @Column(nullable = false)
     private long eventId;
+
+    @Column(nullable = false)
     private String section;
+
+    @Column(nullable = false, precision = 19, scale = 2)
     private BigDecimal previousPrice;
+
+    @Column(nullable = false, precision = 19, scale = 2)
     private BigDecimal currentPrice;
+
+    @Column(nullable = false)
     private double dropPercentage;
+
+    @Column(nullable = false)
     private int panicScore;
+
+    @Column(nullable = false)
     private LocalDateTime detectedAt;
 
     public PanicEvent(String listingId,

@@ -9,7 +9,7 @@ import java.time.LocalDateTime;
 @Entity
 @Table(name = "ticket_listings")
 @Getter
-public class Ticket {
+public class TicketListing {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -38,11 +38,11 @@ public class Ticket {
     @Column(nullable = false)
     private LocalDateTime updatedAt;
 
-    public Ticket() {
+    public TicketListing() {
     }
 
-    public Ticket(String externalListingId, Long eventId, String platform, String section,
-                  String rowInfo, BigDecimal currentPrice, BigDecimal originalPrice) {
+    public TicketListing(String externalListingId, Long eventId, String platform, String section,
+                         String rowInfo, BigDecimal currentPrice, BigDecimal originalPrice) {
         this.externalListingId = externalListingId;
         this.eventId = eventId;
         this.platform = platform;
@@ -50,6 +50,7 @@ public class Ticket {
         this.rowInfo = rowInfo;
         this.currentPrice = currentPrice;
         this.originalPrice = originalPrice;
+        this.updatedAt = LocalDateTime.now();
     }
 
     public void setCurrentPrice(BigDecimal currentPrice) {

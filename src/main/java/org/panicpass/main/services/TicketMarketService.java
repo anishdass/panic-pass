@@ -2,8 +2,8 @@ package org.panicpass.main.services;
 
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
-import org.panicpass.main.models.Ticket;
-import org.panicpass.main.repositories.TicketRepository;
+import org.panicpass.main.models.TicketListing;
+import org.panicpass.main.repositories.TicketListingRepository;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -14,14 +14,14 @@ import java.util.Random;
 @Service
 @RequiredArgsConstructor
 public class TicketMarketService {
-    private final TicketRepository ticketRepository;
+    private final TicketListingRepository ticketListingRepository;
     private final Random random = new Random();
 
     @Transactional
     public void simulatePriceFluctuations() {
-        List<Ticket> listings = ticketRepository.findAll();
+        List<TicketListing> listings = ticketListingRepository.findAll();
 
-        for (Ticket listing : listings) {
+        for (TicketListing listing : listings) {
             BigDecimal currentPrice = listing.getCurrentPrice();
 
             boolean isPanicCrash = random.nextDouble() < .25;
@@ -42,7 +42,7 @@ public class TicketMarketService {
 
 //            Update database record
             listing.setCurrentPrice(newPrice);
-            ticketRepository.save(listing);
+            ticketListingRepository.save(listing);
         }
     }
 }
